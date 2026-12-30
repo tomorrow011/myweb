@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Franco Allaramadji</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0F172A; /* Bleu Nuit Profond */
+            --secondary: #1E293B; /* Bleu Ardoise */
+            --accent: #E53E3E; /* Rouge professionnel */
+            --accent-light: #FC8181;
+            --text-main: #334155;
+            --text-light: #64748B;
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--bg-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animation d'arrière-plan */
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(229, 62, 62, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: pulse 15s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            gap: 4rem;
+        }
+
+        .hero-text {
+            flex: 1;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.2s;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(229, 62, 62, 0.3);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: scaleIn 1s forwards 0.5s;
+        }
+
+        .hero-image img {
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            box-shadow: 20px 20px 0 var(--accent-light);
+            border: 5px solid var(--white);
+            transition: var(--transition);
+        }
+
+        .hero-image img:hover {
+            border-radius: 50%;
+            transform: scale(1.02);
+        }
+
+        /* --- Sections générales --- */
+        section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* --- À propos --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-list i {
+            color: var(--accent);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* --- Expérience & Éducation --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            height: 100%;
+            width: 2px;
+            background: #E2E8F0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 60px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 11px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border: 4px solid var(--accent);
+            border-radius: 50%;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover .timeline-dot {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-subtitle {
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Compétences & Langues --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .skill-category h3 {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-category h3 i {
+            color: var(--accent);
+        }
+
+        .skill-bar {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .progress-bg {
+            height: 8px;
+            background: #E2E8F0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+
+        .timeline-item.visible .progress-fill {
+            /* Déclenché par JS */
+        }
+
+        /* --- Réalisations --- */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .achievement-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border-top: 4px solid transparent;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .achievement-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-top-color: var(--accent);
+        }
+
+        .achievement-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .achievement-card h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .achievement-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* --- Contact & Footer --- */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+            text-align: center;
+        }
+
+        footer h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            color: #94A3B8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            color: var(--white);
+        }
+
+        .contact-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            font-size: 0.9rem;
+            color: #94A3B8;
+        }
+
+        /* --- Animations JS --- */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 2rem;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-text p {
+                margin: 0 auto 2rem;
+            }
+            .hero-image img {
+                width: 250px;
+                height: 250px;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .nav-links {
+                display: none; /* Menu mobile simplifié pour l'exemple */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">F.A.</div>
+        <div class="nav-links">
+            <a href="#about">À propos</a>
+            <a href="#experience">Expérience</a>
+            <a href="#education">Éducation</a>
+            <a href="#skills">Compétences</a>
+            <a href="#achievements">Réalisations</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Franco <span>Allaramadji</span></h1>
+                <h2>Licence en Langue Chinoise | Licence en Informatique et la Technologie | Président des Étudiants Internationaux | Traducteur & Interprète[Français - Chinois | Anglais - Chinois | Arabe Local - Chinois]</h2>
+                <p>Je recherche des opportunités enrichissantes dans le service communautaire, l'éducation ou les projets culturels, où je peux contribuer avec mes compétences en leadership et ma passion pour les langues et la technologie.</p>
+                <a href="#contact" class="btn btn-primary">Me Contacter</a>
+            </div>
+            <div class="hero-image">
+                <!-- Remplacez le src par le chemin de votre photo -->
+                <img src="portfolio.jpg" alt="Franco Allaramadji" onerror="this.src='https://via.placeholder.com/350x350/1E293B/FFFFFF?text=Photo+Profil'">
+            </div>
+        </div>
+    </header>
+
+    <!-- À propos -->
+    <section id="about">
+        <h2 class="section-title">À propos de moi</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Bonjour ! Je m'appelle Allaramadji Franco, également connu sous mon nom chinois <strong>雄狮 (Xiongshi)</strong>. Originaire du Tchad J'ai une licence en Langue Chinoise à l'Université de N'djamena, et une licence en Informatique et la Technologie à l'Université des Trois Gorges de Chine.</p>
+                <p>Mon parcours est marqué par un fort engagement associatif et professionnel. J'ai eu l'honneur de présider pendant deux ans l'Union des étudiants internationaux et de diriger les étudiants internationaux de mon université. Ces expériences m'ont permis de développer des compétences solides en gestion d'équipe, en organisation d'événements et en communication interculturelle.</p>
+                <p>Passionné par les langues, je parle couramment le français, l'arabe local, l'anglais, et je maîtrise le chinois. J'ai également remporté plusieurs concours de discours et de narration en chinois, notamment le prestigieux "Chinese Bridge".</p>
+            </div>
+            <div class="info-list">
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> N'djamena, Tchad</li>
+                    <li><i class="fas fa-envelope"></i> francoallaramadji2@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> +235 67697174 / +235 63872838</li>
+                    <li><i class="fas fa-graduation-cap"></i> Licence en Langue Chinoise (2019-2021)</li>
+                    <li><i class="fas fa-graduation-cap"></i> Licence en Informatique (2022-2026)</li>
+                    <li><i class="fas fa-language"></i> Français, Arabe, Anglais, Chinois </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expérience -->
+    <<section id="experience" style="background-color: var(--white); max-width: 100%;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <h2 class="section-title">Expérience Professionnelle</h2>
+        <div class="timeline">
+
+            <!-- SPT Company - Assistant & Interprète -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">Septembre 2021 – Décembre 2022</span>
+                <h3 class="timeline-title">Assistant de Direction et Interprète</h3>
+                <p class="timeline-subtitle">SPT Company (Sino-Petroleum Technology Inch-Branch) – Tchad</p>
+                <p>Traduction de documents techniques et facilitation de la communication entre les équipes chinoises et locales.</p>
+            </div>
+
+            <!-- SPT Company - Directeur -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">Juin 2022 – Décembre 2022</span>
+                <h3 class="timeline-title">Directeur</h3>
+                <p class="timeline-subtitle">SPT Company (Sino-Petroleum Technology Inch-Branch) – Tchad</p>
+                <p>Gestion des opérations locales et supervision des équipes sur le terrain.</p>
+            </div>
+
+            <!-- ISA - Vice-Ministre des Sports et de la Culture -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">Juin 2023</span>
+                <h3 class="timeline-title">Vice-Ministre des Sports et de la Culture</h3>
+                <p class="timeline-subtitle">Association des Étudiants Internationaux (ISA) – Université des Trois-Gorges (CTGU), Chine</p>
+                <p>Planification et exécution d'activités sportives et culturelles pour la communauté étudiante.</p>
+            </div>
+
+            <!-- ISA - Président -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">Septembre 2024 – Juin 2025</span>
+                <h3 class="timeline-title">Président de l'Association des Étudiants Internationaux (ISA)</h3>
+                <p class="timeline-subtitle">Université des Trois-Gorges (CTGU), Chine</p>
+                <p>Représentation des étudiants, organisation d'événements majeurs et gestion des relations interculturelles.</p>
+            </div>
+
+            <!-- Assistant au Collège International CTGU -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">2024 – 2026</span>
+                <h3 class="timeline-title">Assistant au Collège International</h3>
+                <p class="timeline-subtitle">Université des Trois-Gorges (CTGU), Chine</p>
+                <p>Assistant des affaires étudiantes internationales, coordination des activités culturelles et académiques.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Éducation -->
+    <section id="education">
+    <h2 class="section-title">Éducation</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date">2005 - 2009</span>
+            <h3 class="timeline-title">École primaire</h3>
+            <p class="timeline-subtitle">École primaire d’Amtoukouin, Tchad</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date">2011 - 2015</span>
+            <h3 class="timeline-title">Collège</h3>
+            <p class="timeline-subtitle">Collège d’Amtoukouin, Tchad</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date">2016 - 2018</span>
+            <h3 class="timeline-title">Lycée</h3>
+            <p class="timeline-subtitle">Lycée d’Amtoukouin, Tchad</p>
+            <p>Baccalauréat série A4</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date">2018 - 2021</span>
+            <h3 class="timeline-title">Licence en Lettres et Études Chinoises</h3>
+            <p class="timeline-subtitle">Université de N’Djaména, Tchad</p>
+            <p>Études approfondies de la langue et de la culture chinoises.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date">2022 - 2026</span>
+            <h3 class="timeline-title">Licence en Informatique et Technologie</h3>
+            <p class="timeline-subtitle">Université des Trois-Gorges (CTGU), Chine</p>
+        </div>
+    </div>
+</section>
+
+    <!-- Compétences -->
+    <section id="skills" style="background-color: var(--white); max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Compétences & Langues</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-language"></i> Langues</h3>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Chinois (Mandarin)</span></div>
+                        <div class="progress-bg"><div class="progress-fill" data-width="100%"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Français</span><span>Natif / Courant</span></div>
+                        <div class="progress-bg"><div class="progress-fill" data-width="100%"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Anglais</span><span>Professionnel</span></div>
+                        <div class="progress-bg"><div class="progress-fill" data-width="100%"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Arabe local</span><span>Courant</span></div>
+                        <div class="progress-bg"><div class="progress-fill" data-width="100%"></div></div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-laptop-code"></i> Compétences Techniques</h3>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Microsoft Office (Word, Excel, PPT)</span><span>Avancé</span></div>
+                        <div class="progress-bg"><div class="progress-fill" data-width="95%"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Gestion de projet</span><span>Avancé</span></div>
+                        <div class="progress-bg"><div class="progress-fill" data-width="75%"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Traduction & Interprétation</span><span>Expert</span></div>
+                        <div class="progress-bg"><div class="progress-fill" data-width="95%"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Informatique (Bureautique)</span><span>Avancé</span></div>
+                        <div class="progress-bg"><div class="progress-fill" data-width="95%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réalisations -->
+    <section id="achievements">
+    <h2 class="section-title">Réalisations & Distinctions</h2>
+    <div class="achievements-grid">
+
+        <!-- ==================== DISTINCTIONS & PRIX ==================== -->
+
+        <div class="achievement-card">
+            <i class="fas fa-trophy"></i>
+            <h4>Champion du "Chinese Bridge"</h4>
+            <p>Prix d'Excellence (1ᵉʳ prix), 20ᵉ édition du Concours national Chinese Bridge, Université de N'Djaména, Tchad (Juillet 2021).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-medal"></i>
+            <h4>Concours de Discours "Mon impression de la Chine"</h4>
+            <p>Troisième prix au concours organisé par l'Ambassade de Chine au Tchad (Juillet 2019).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-award"></i>
+            <h4>Prix d'Excellence en Narration</h4>
+            <p>Prix d'excellence au concours de narration d'histoires en chinois (Juillet 2023).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-star"></i>
+            <h4>Leader Exceptionnel (Président)</h4>
+            <p>Titre honorifique décerné pour service remarquable et gestion exemplaire au sein de la 9ᵉ Association des Étudiants Internationaux (ISA), CTGU (Juillet 2024).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-crown"></i>
+            <h4>Président de l'ISA</h4>
+            <p>Certificat de nomination en tant que Président de l'Association des Étudiants Internationaux (ISA), CTGU (Juillet 2025).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-users"></i>
+            <h4>Dialogue des Futurs Leaders Chine-Afrique</h4>
+            <p>Certificat de participation à la 4ᵉ session du Dialogue des futurs leaders Chine-Afrique (Décembre 2024).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-hands-helping"></i>
+            <h4>Bénévolat & Engagement</h4>
+            <p>Certificat de bénévole exceptionnel : « Soyez un pionnier du chemin de fer de Wuhan, soyez un modèle pour la saison touristique du Festival du Printemps » (Janvier 2023).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h4>Bénévole Exceptionnelle – Forum Chine-Asie du Sud-Est</h4>
+            <p>Performance remarquable au Forum des présidents d'universités Chine-Asie du Sud-Est 2024, organisé par l'Université des Trois-Gorges (Novembre 2024).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-users-cog"></i>
+            <h4>Excellent Chef de Groupe</h4>
+            <p>1ʳᵉ édition du Pont de vulgarisation des sciences culturelles (Juin 2024).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Performance Exceptionnelle – Mois de l'Éducation à la Sécurité</h4>
+            <p>Certificat pour dévouement exemplaire et participation aux activités du « Mois de l'éducation à la sécurité » (Juillet 2024).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-futbol"></i>
+            <h4>Organisateur Sportif</h4>
+            <p>Organisateur de la journée sportive de l'ISA (Octobre 2024).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-certificate"></i>
+            <h4>Certificat d'Honneur – Service et Dévouement</h4>
+            <p>Reconnaissance pour le service et le dévouement au sein de l'ISA (Juillet 2026).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-award"></i>
+            <h4>Certificat d'Honneur – Leadership Exceptionnel</h4>
+            <p>Reconnaissance pour un leadership exceptionnel (2026).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-briefcase"></i>
+            <h4>Certificat d'Honneur – Excellent Assistant de Bureau</h4>
+            <p>Reconnaissance pour excellence en tant qu'assistant de bureau (2026).</p>
+        </div>
+
+        <!-- ==================== FORMATIONS & CERTIFICATIONS ==================== -->
+
+        <div class="achievement-card">
+            <i class="fas fa-language"></i>
+            <h4>Certifications en Langue Chinoise</h4>
+            <p>HSK Niveau 4 (Juin 2021) et HSK Niveau 5 (Avril 2026).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Formation en Gestion Commerciale</h4>
+            <p>Certificat de fin de formation en gestion commerciale (Août 2022).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-laptop-code"></i>
+            <h4>Formation en Informatique</h4>
+            <p>Formation informatique chez SHALOM TECHNOLOGIE, Tchad (Juillet – Septembre 2017).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-language"></i>
+            <h4>Formation en Langue Anglaise</h4>
+            <p>Formation au Centre d'Apprentissage Linguistique (CEAL) (Octobre 2012 – Septembre 2014).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-microphone"></i>
+            <h4>Concours Chinese Bridge – Narration</h4>
+            <p>Certificat de participation au concours Chinese Bridge de narration d'histoires en chinois pour étrangers (Mars 2025).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-university"></i>
+            <h4>Membre du Département Sportif et Culturel</h4>
+            <p>Membre du département des activités sportives et culturelles, 9ᵉ session de l'ISA, CTGU (Juin 2023).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-search"></i>
+            <h4>Recherche sur les Étudiants Internationaux en Chine</h4>
+            <p>Certificat de participation à l'étude de recherche sur les études et la vie des étudiants internationaux en Chine (Janvier 2023).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-coins"></i>
+            <h4>Trésorier de l'Association des Étudiants de Langue Chinoise</h4>
+            <p>Université de N'Djaména, Tchad (Juin 2021).</p>
+        </div>
+
+        <div class="achievement-card">
+            <i class="fas fa-palette"></i>
+            <h4>Festival Culturel de la Fleur de Pêcher</h4>
+            <p>Certificat de participant à la cérémonie d'ouverture du 10ᵉ Festival culturel de la Fleur de Pêcher de l'Université des Trois-Gorges (Juin 2024).</p>
+        </div>
+
+    </div>
+</section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact">
+        <h2>Travaillons Ensemble</h2>
+        <p>Je suis actuellement ouvert aux opportunités de stages, de travail, de volontariat et de collaboration professionnelle.</p>
+        <div class="contact-links">
+            <a href="mailto:francoallaramadji2@gmail.com"><i class="fas fa-envelope"></i> Email </a>
+            <a href="tel:+225 0509683979"><i class="fas fa-phone"></i> +235 67697174 | +235 63 87 28 38</a>
+            <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Franco Allaramadji. Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- JavaScript pour les animations au défilement -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animation des éléments au défilement
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Animation spécifique pour les barres de compétences
+                        if (entry.target.classList.contains('skill-category')) {
+                            const bars = entry.target.querySelectorAll('.progress-fill');
+                            bars.forEach(bar => {
+                                bar.style.width = bar.getAttribute('data-width');
+                            });
+                        }
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observer les éléments de la timeline
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                observer.observe(item);
+            });
+
+            // Observer les cartes de réalisations
+            document.querySelectorAll('.achievement-card').forEach(card => {
+                observer.observe(card);
+            });
+
+            // Observer les catégories de compétences
+            document.querySelectorAll('.skill-category').forEach(cat => {
+                observer.observe(cat);
+            });
+
+            // Défilement fluide pour les liens de navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
